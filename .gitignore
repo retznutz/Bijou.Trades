@@ -1,0 +1,51 @@
+# Build results
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
+
+# EF Core design-time build creates directories with literal backslash on macOS
+**/bin\\Debug/
+
+# IDE
+.vs/
+.idea/
+*.user
+*.suo
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Secrets / keys — never commit
+.keys/
+*.pem
+appsettings.*.local.json
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+dist/
+
+
+# Local site, accounts and generated output
+/local/
+site-root/
+
+# Built editor
+/src/Bijou.Trades.Server/wwwroot/_cms/

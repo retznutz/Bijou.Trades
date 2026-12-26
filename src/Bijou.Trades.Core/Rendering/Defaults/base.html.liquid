@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+{{ head }}<style>body{max-width:44rem;margin:0 auto;padding:1.5rem;font:1.05rem/1.6 system-ui,sans-serif}img{max-width:100%;height:auto}figure{margin:1.5rem 0}</style>
+</head>
+<body>
+<header><nav aria-label="Main">{% for item in site.menu %}<a href="{{ item.url }}">{{ item.label }}</a> {% endfor %}</nav></header>
+<main>{{ content }}</main>
+</body>
+</html>

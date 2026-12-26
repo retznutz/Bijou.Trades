@@ -1,0 +1,18 @@
+<article>
+{% include "title" %}
+<div class="body"{% edit "body" %}>
+{{ page.content }}</div>
+<ul class="entries">
+{% for item in paginator.items %}<li>
+  <h2><a href="{{ item.url }}">{{ item.title }}</a></h2>
+  {% if item.description != "" %}<p>{{ item.description }}</p>{% endif %}
+  {% if item.date != "" %}<time datetime="{{ item.date }}">{{ item.date | date: "%-d %B %Y" }}</time>{% endif %}
+</li>
+{% endfor %}</ul>
+{% if paginator.total == 0 %}<p>Nothing has been published here yet.</p>{% endif %}
+{% if paginator.pages > 1 %}<nav class="pages" aria-label="Pages">
+{% if paginator.previous_url %}<a rel="prev" href="{{ paginator.previous_url }}">Newer</a>{% endif %}
+<span>Page {{ paginator.page }} of {{ paginator.pages }}</span>
+{% if paginator.next_url %}<a rel="next" href="{{ paginator.next_url }}">Older</a>{% endif %}
+</nav>{% endif %}
+</article>

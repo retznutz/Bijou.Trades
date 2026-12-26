@@ -1,0 +1,10 @@
+{{ page.front_matter }}
+# {{ page.title }}
+
+{{ page.description }}
+
+{{ page.content }}
+
+{% for item in paginator.items %}- [{{ item.title }}]({{ item.url }}){% if item.description != "" %}: {{ item.description }}{% endif %}{% if item.date != "" %} ({{ item.date }}){% endif %}
+{% endfor %}
+{% if paginator.previous_url %}[Newer]({{ paginator.previous_url }}){% endif %} {% if paginator.next_url %}[Older]({{ paginator.next_url }}){% endif %}

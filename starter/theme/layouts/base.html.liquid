@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.language }}">
+<head>
+{{ head }}<link rel="stylesheet" href="{{ "site.css" | asset_url }}">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header">
+  <a class="site-name" href="/">{{ site.name }}</a>
+  <nav aria-label="Main">
+    {% for item in site.menu %}<a href="{{ item.url }}"{% if item.current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main id="content">
+{{ content }}
+</main>
+<footer class="site-footer">
+  <p>{{ site.name }}</p>
+  <p><a href="{% if page.url == "/" %}/index.md{% else %}{{ page.url }}.md{% endif %}">Read this page as Markdown</a></p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,285 @@
+/* Starter theme. System fonts only, so nothing is downloaded before text appears. */
+:root {
+  --ink: #14323a;
+  --soft: #51666c;
+  --paper: #ffffff;
+  --signal: #ffc83d;
+  --link: #0a5c66;
+  --rule: #cfdbdc;
+  --slab: Rockwell, 'Rockwell Nova', 'Roboto Slab', 'DejaVu Serif', 'Sitka Small', serif;
+  --text: Seravek, 'Gill Sans Nova', Ubuntu, Calibri, 'DejaVu Sans', source-sans-pro, sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 5.5rem);
+  --measure: 38rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.1875rem/1.6 var(--text);
+  text-size-adjust: 100%;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  background: var(--signal);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--paper);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  padding: 1.25rem var(--gutter);
+  background: var(--signal);
+}
+
+.site-header a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header a:hover,
+.site-header a[aria-current] {
+  text-decoration: underline;
+}
+
+.site-name {
+  font-weight: 700;
+}
+
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.title-block {
+  padding: clamp(2rem, 7vw, 5rem) var(--gutter) clamp(1.75rem, 4vw, 3rem);
+  background: var(--signal);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--slab);
+  font-weight: 700;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 17ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 7.5vw, 5.25rem);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.375rem;
+  line-height: 1.45;
+}
+
+article > :not(.title-block) {
+  margin-inline: var(--gutter);
+  max-width: var(--measure);
+}
+
+article.wide > :not(.title-block) {
+  max-width: 60rem;
+}
+
+article > .lead-image {
+  max-width: 60rem;
+  margin-top: 2.5rem;
+}
+
+.byline {
+  margin-block: 1.5rem 0;
+  color: var(--soft);
+}
+
+.byline time::before {
+  content: 'on ';
+}
+
+.body,
+.key-points {
+  margin-block: 2.5rem;
+}
+
+.body h2,
+.key-points h2 {
+  margin: 2.75rem 0 0.75rem;
+  font-size: 1.75rem;
+}
+
+.body h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.3125rem;
+}
+
+.body > :first-child,
+.key-points > :first-child {
+  margin-top: 0;
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 1.1em;
+}
+
+li + li {
+  margin-top: 0.35em;
+}
+
+code {
+  padding: 0.1em 0.3em;
+  background: #e9f0f0;
+  font-family: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  background: var(--ink);
+  color: #f2f7f7;
+  line-height: 1.5;
+}
+
+pre code {
+  padding: 0;
+  background: none;
+}
+
+blockquote {
+  margin: 1.75rem 0;
+  padding-left: 1.25rem;
+  border-left: 0.4rem solid var(--signal);
+}
+
+table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.55rem 1.5rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+figure {
+  margin: 2rem 0;
+}
+
+.lead-image figure {
+  margin: 0;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+figcaption summary {
+  width: fit-content;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.next {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+}
+
+.entries {
+  padding: 0;
+  list-style: none;
+}
+
+.entries li {
+  margin: 0;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.entries h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.625rem;
+}
+
+.entries p {
+  margin: 0;
+}
+
+.entries time {
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+.pages {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 2rem;
+  margin-top: 4rem;
+  padding: 1.5rem var(--gutter);
+  border-top: 1px solid var(--rule);
+  color: var(--soft);
+}
+
+.site-footer p {
+  margin: 0;
+}

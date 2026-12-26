@@ -1,0 +1,20 @@
+<article>
+<h1{% edit "title" %}>{{ page.title }}</h1>
+{% if page.description != "" %}<p class="lead"{% edit "description" %}>{{ page.description }}</p>{% endif %}
+{% if page.author != "" or page.date != "" %}<p class="byline">{% if page.author != "" %}<span{% edit "author" %}>{{ page.author }}</span> {% endif %}{% if page.date != "" %}<time datetime="{{ page.date }}"{% edit "date" %}>{{ page.date }}</time>{% endif %}</p>{% endif %}
+{% if page.image %}<div{% edit "image" %}>{{ page.image.figure }}</div>{% endif %}
+{% for field in page.field_list %}<section class="field"{% edit field.name %}>
+{% case field.kind %}
+{% when "markdown" %}<h2>{{ field.label }}</h2>{{ field.value }}
+{% when "image" %}{{ field.value.figure }}
+{% when "reference" %}<p><strong>{{ field.label }}:</strong> <a href="{{ field.value.url }}">{{ field.value.title }}</a></p>
+{% when "tags" %}<p><strong>{{ field.label }}:</strong> {{ field.value | join: ", " }}</p>
+{% when "toggle" %}<p><strong>{{ field.label }}:</strong> {% if field.value %}Yes{% else %}No{% endif %}</p>
+{% when "group" %}<h2>{{ field.label }}</h2>{% for entry in field.value %}<div class="entry">{% for part in entry.field_list %}{% case part.kind %}{% when "markdown" %}{{ part.value }}{% when "image" %}{{ part.value.figure }}{% when "reference" %}<p><strong>{{ part.label }}:</strong> <a href="{{ part.value.url }}">{{ part.value.title }}</a></p>{% when "tags" %}<p><strong>{{ part.label }}:</strong> {{ part.value | join: ", " }}</p>{% when "toggle" %}<p><strong>{{ part.label }}:</strong> {% if part.value %}Yes{% else %}No{% endif %}</p>{% when "group" %}{% else %}<p><strong>{{ part.label }}:</strong> {{ part.value }}</p>{% endcase %}{% endfor %}</div>{% endfor %}
+{% else %}<p><strong>{{ field.label }}:</strong> {{ field.value }}</p>
+{% endcase %}</section>
+{% endfor %}
+<div class="body"{% edit "body" %}>{{ page.content }}</div>
+{% if paginator %}<ul class="list">{% for item in paginator.items %}<li><a href="{{ item.url }}">{{ item.title }}</a>{% if item.description != "" %} <span>{{ item.description }}</span>{% endif %}</li>{% endfor %}</ul>
+{% if paginator.pages > 1 %}<nav aria-label="Pages">{% if paginator.previous_url %}<a rel="prev" href="{{ paginator.previous_url }}">Newer</a> {% endif %}Page {{ paginator.page }} of {{ paginator.pages }}{% if paginator.next_url %} <a rel="next" href="{{ paginator.next_url }}">Older</a>{% endif %}</nav>{% endif %}{% endif %}
+</article>

@@ -1,0 +1,14 @@
+name: Starter site
+description: A small example site. Every page is written once in Markdown and published for people as HTML and for AI as Markdown.
+# The public address. Links in sitemaps and Markdown files are built from it.
+baseUrl: http://localhost:5080
+language: en
+menu:
+  - label: Home
+    url: /
+  - label: Articles
+    url: /articles
+  - label: About
+    url: /about
+ai:
+  serveMarkdownToBots: true

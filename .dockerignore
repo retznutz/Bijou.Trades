@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/node_modules
+**/.nuxt
+**/.output
+local
+.git
+src/Bijou.Trades.Server/wwwroot/_cms

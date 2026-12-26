@@ -1,0 +1,17 @@
+label: List
+schema: CollectionPage
+fields:
+  - name: collection
+    label: Content type to list
+    kind: text
+    required: true
+    help: The name of a content type, such as article.
+    ai: false
+  - name: tag
+    label: Only with this tag
+    kind: text
+    ai: false
+  - name: paginate
+    label: Items per page
+    kind: number
+    ai: false

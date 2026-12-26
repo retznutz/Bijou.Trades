@@ -1,0 +1,18 @@
+{{ page.front_matter }}
+# {{ page.title }}
+
+{{ page.description }}
+
+{% if page.author != "" or page.date != "" %}{% if page.author != "" %}By {{ page.author }}{% endif %} {{ page.date }}{% endif %}
+
+{% if page.image %}{{ page.image.markdown }}{% endif %}
+
+{% if page.keyPoints %}
+**{{ page.keyPointsHeading | default: "Key points" }}**
+
+{{ page.keyPoints }}
+{% endif %}
+
+{{ page.content }}
+
+{% if page.next %}Read next: [{{ page.next.title }}]({{ page.next.url }}){% endif %}

@@ -1,0 +1,11 @@
+<article>
+{% include "title" %}
+{% if page.author != "" or page.date != "" %}<p class="byline">{% if page.author != "" %}By <span{% edit "author" %}>{{ page.author }}</span>{% endif %}{% if page.date != "" %} <time datetime="{{ page.date }}"{% edit "date" %}>{{ page.date | date: "%-d %B %Y" }}</time>{% endif %}</p>{% endif %}
+{% if page.image %}<div class="lead-image"{% edit "image" %}>{{ page.image.figure }}</div>{% endif %}
+{% if page.keyPoints %}<section class="key-points"{% edit "keyPoints" %}>
+<h2{% edit "keyPointsHeading" %}>{{ page.keyPointsHeading | default: "Key points" }}</h2>
+{{ page.keyPoints }}</section>{% endif %}
+<div class="body"{% edit "body" %}>
+{{ page.content }}</div>
+{% if page.next %}<p class="next"{% edit "next" %}>Read next: <a href="{{ page.next.url }}">{{ page.next.title }}</a></p>{% endif %}
+</article>

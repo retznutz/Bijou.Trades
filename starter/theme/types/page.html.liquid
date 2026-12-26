@@ -1,0 +1,6 @@
+<article{% if page.width == "wide" %} class="wide"{% endif %}>
+{% include "title" %}
+{% if page.image %}<div class="lead-image"{% edit "image" %}>{{ page.image.figure }}</div>{% endif %}
+<div class="body"{% edit "body" %}>
+{{ page.content }}</div>
+</article>

@@ -1,0 +1,11 @@
+label: Page
+fields:
+  - name: width
+    label: Text width
+    kind: select
+    help: Wide suits pages with tables or large images.
+    options:
+      - normal
+      - wide
+    # Display only, so it is left out of the Markdown version.
+    ai: false

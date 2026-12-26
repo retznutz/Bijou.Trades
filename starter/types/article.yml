@@ -1,0 +1,16 @@
+label: Article
+folder: articles
+schema: Article
+fields:
+  - name: keyPointsHeading
+    label: Key points heading
+    kind: text
+    help: Leave empty to use "Key points".
+  - name: keyPoints
+    label: Key points
+    kind: markdown
+    help: A short list readers and AI assistants can quote.
+  - name: next
+    label: Read next
+    kind: reference
+    of: article

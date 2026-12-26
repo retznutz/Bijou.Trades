@@ -1,0 +1,57 @@
+{{ page.front_matter }}
+# {{ page.title }}
+
+{% if page.description != "" %}{{ page.description }}{% endif %}
+
+{% if page.author != "" or page.date != "" %}{{ page.author }} {{ page.date }}{% endif %}
+
+{% if page.image %}{{ page.image.markdown }}{% endif %}
+
+{% for field in page.field_list %}
+{% case field.kind %}
+{% when "markdown" %}
+## {{ field.label }}
+
+{{ field.value }}
+{% when "image" %}
+{{ field.value.markdown }}
+{% when "reference" %}
+**{{ field.label }}:** [{{ field.value.title }}]({{ field.value.url }})
+{% when "tags" %}
+**{{ field.label }}:** {{ field.value | join: ", " }}
+{% when "toggle" %}
+**{{ field.label }}:** {% if field.value %}Yes{% else %}No{% endif %}
+{% when "group" %}
+## {{ field.label }}
+{% for entry in field.value %}
+{% for part in entry.field_list %}
+{% case part.kind %}
+{% when "markdown" %}
+{{ part.value }}
+{% when "image" %}
+{{ part.value.markdown }}
+{% when "reference" %}
+**{{ part.label }}:** [{{ part.value.title }}]({{ part.value.url }})
+{% when "tags" %}
+**{{ part.label }}:** {{ part.value | join: ", " }}
+{% when "toggle" %}
+**{{ part.label }}:** {% if part.value %}Yes{% else %}No{% endif %}
+{% when "group" %}
+{% else %}
+**{{ part.label }}:** {{ part.value }}
+{% endcase %}
+{% endfor %}
+{% endfor %}
+{% else %}
+**{{ field.label }}:** {{ field.value }}
+{% endcase %}
+
+{% endfor %}
+
+{{ page.content }}
+
+{% if paginator %}
+{% for item in paginator.items %}- [{{ item.title }}]({{ item.url }}){% if item.description != "" %}: {{ item.description }}{% endif %}
+{% endfor %}
+{% if paginator.next_url %}[Older]({{ paginator.next_url }}){% endif %}
+{% endif %}

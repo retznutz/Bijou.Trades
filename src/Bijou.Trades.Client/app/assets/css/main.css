@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@plugin 'tailwindcss-primeui';
+
+:root {
+  color-scheme: light dark;
+  --cms-unsaved: #b36b00;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cms-unsaved: #ffc83d;
+  }
+}
+
+@layer base {
+  html {
+    font-size: 15px;
+  }
+
+  body {
+    margin: 0;
+    background: var(--p-content-background);
+    color: var(--p-text-color);
+    font-family: system-ui, sans-serif;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 650;
+  }
+
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 650;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--p-primary-color);
+    outline-offset: 2px;
+  }
+}
+
+/* Text being written in the body editor. */
+.prose-editor {
+  min-height: 14rem;
+  padding: 0.75rem;
+  line-height: 1.55;
+  outline: none;
+}
+
+.prose-editor > * + * {
+  margin-top: 0.75em;
+}
+
+.prose-editor h1,
+.prose-editor h2 {
+  font-size: 1.3em;
+  font-weight: 700;
+}
+
+.prose-editor h3 {
+  font-size: 1.12em;
+  font-weight: 700;
+}
+
+.prose-editor h4 {
+  font-weight: 700;
+}
+
+.prose-editor ul {
+  padding-left: 1.4em;
+  list-style: disc;
+}
+
+.prose-editor ol {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.prose-editor ul[data-type='taskList'] {
+  padding: 0;
+  list-style: none;
+}
+
+.prose-editor ul[data-type='taskList'] li {
+  display: flex;
+  gap: 0.5em;
+}
+
+.prose-editor a {
+  color: var(--p-primary-color);
+  text-decoration: underline;
+}
+
+.prose-editor blockquote {
+  padding-left: 0.9em;
+  border-left: 3px solid var(--p-content-border-color);
+}
+
+.prose-editor code {
+  padding: 0 0.25em;
+  background: var(--p-content-hover-background);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.prose-editor pre {
+  overflow-x: auto;
+  padding: 0.7em;
+  background: var(--p-content-hover-background);
+}
+
+.prose-editor pre code {
+  padding: 0;
+}
+
+.prose-editor table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.prose-editor th,
+.prose-editor td {
+  padding: 0.3em 0.5em;
+  border: 1px solid var(--p-content-border-color);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose-editor img {
+  max-width: 100%;
+}
+
+.prose-editor .ProseMirror-selectednode {
+  outline: 2px solid var(--p-primary-color);
+}
+
+.prose-editor hr {
+  border-color: var(--p-content-border-color);
+}

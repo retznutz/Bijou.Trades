@@ -1,0 +1,47 @@
+{
+  "name": "bijou-trades-client",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "nuxt dev --port 3080",
+    "build": "nuxt generate && node scripts/copy-to-server.mjs",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "typecheck": "nuxt typecheck",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@pinia/nuxt": "^1.0.3",
+    "@primeuix/themes": "2.0.3",
+    "@tiptap/extension-image": "^3.35.3",
+    "@tiptap/extension-table": "^3.35.3",
+    "@tiptap/extension-task-item": "^3.35.3",
+    "@tiptap/extension-task-list": "^3.35.3",
+    "@tiptap/markdown": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
+    "@tiptap/vue-3": "^3.35.3",
+    "idiomorph": "^0.8.0",
+    "marked": "^17.0.0",
+    "nuxt": "^4.6.2",
+    "pinia": "^4.1.0",
+    "primeicons": "7.0.0",
+    "primevue": "4.5.5",
+    "tailwindcss": "^4.3.3",
+    "tailwindcss-primeui": "^0.6.1"
+  },
+  "devDependencies": {
+    "@nuxt/eslint": "^1.17.0",
+    "@primevue/nuxt-module": "4.5.5",
+    "@tailwindcss/vite": "^4.3.3",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.1.8",
+    "h3": "^1.15.11",
+    "happy-dom": "^20.0.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3",
+    "vue-tsc": "^3.3.13"
+  }
+}

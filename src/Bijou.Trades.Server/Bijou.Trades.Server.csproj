@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- The server collector keeps memory in reserve for each core, which a small site never needs. -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Bijou.Trades.Core/Bijou.Trades.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="../../starter/**" LinkBase="starter" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
