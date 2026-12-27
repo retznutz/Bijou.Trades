@@ -5,6 +5,7 @@ definePageMeta({ admin: true })
 const notify = useNotify()
 const form = ref<SiteSettings | null>(null)
 const redirects = ref<{ from: string; to: string }[]>([])
+const links = ref<{ name: string; address: string }[]>([])
 const error = ref<ApiError | null>(null)
 const busy = ref(false)
 const errorFor = (field: string) => (error.value?.field === field ? error.value.message : undefined)
@@ -12,6 +13,7 @@ const errorFor = (field: string) => (error.value?.field === field ? error.value.
 async function load() {
   form.value = await api<SiteSettings>('settings')
   redirects.value = Object.entries(form.value.redirects).map(([from, to]) => ({ from, to }))
+  links.value = Object.entries(form.value.links).map(([name, address]) => ({ name, address }))
 }
 
 async function save() {
@@ -23,7 +25,12 @@ async function save() {
       method: 'PUT',
       json: {
         ...form.value,
-        redirects: Object.fromEntries(rows.map((r) => [r.from.trim(), r.to.trim()]))
+        redirects: Object.fromEntries(rows.map((r) => [r.from.trim(), r.to.trim()])),
+        links: Object.fromEntries(
+          links.value
+            .filter((l) => l.name.trim() || l.address.trim())
+            .map((l) => [l.name.trim(), l.address.trim()])
+        )
       }
     })
     await load()
@@ -108,6 +115,49 @@ onMounted(() => load().catch(notify.failed))
           size="small"
           class="justify-self-start"
           @click="form.menu.push({ label: '', url: '' })"
+        />
+      </section>
+
+      <section class="grid gap-3">
+        <h2>Named addresses</h2>
+        <p class="text-muted-color">
+          Give another site or an email address a short name, then use the name in any link. With
+          <code>shop</code> set to https://shop.example.com, a link to <code>shop:/cart</code> goes
+          to https://shop.example.com/cart. Change the address here and every link follows.
+        </p>
+        <p v-if="errorFor('links')" class="text-red-600 dark:text-red-400" role="alert">
+          {{ errorFor('links') }}
+        </p>
+        <div v-for="(row, index) in links" :key="index" class="flex items-center gap-2">
+          <InputText
+            v-model="row.name"
+            :aria-label="`Named address ${index + 1} name`"
+            placeholder="shop"
+            class="w-40"
+          />
+          <InputText
+            v-model="row.address"
+            :aria-label="`Named address ${index + 1} address`"
+            placeholder="https://shop.example.com"
+            class="flex-1"
+          />
+          <Button
+            type="button"
+            icon="pi pi-trash"
+            aria-label="Remove named address"
+            severity="secondary"
+            text
+            @click="links.splice(index, 1)"
+          />
+        </div>
+        <Button
+          type="button"
+          label="Add named address"
+          icon="pi pi-plus"
+          severity="secondary"
+          size="small"
+          class="justify-self-start"
+          @click="links.push({ name: '', address: '' })"
         />
       </section>
 

@@ -87,6 +87,45 @@ public sealed class ServerTests : IDisposable
     }
 
     [Fact]
+    public async Task Named_addresses_are_checked_and_saved()
+    {
+        var client = await ClientAsync();
+        await SetupAsync(client);
+        await RefreshAsync(client);
+        var settings = (await client.GetFromJsonAsync<System.Text.Json.Nodes.JsonObject>("/_cms/api/settings"))!;
+        async Task<HttpStatusCode> Save(string name, string address)
+        {
+            settings["links"] = new System.Text.Json.Nodes.JsonObject { [name] = address };
+            return (await client.PutAsJsonAsync("/_cms/api/settings", settings)).StatusCode;
+        }
+
+        Assert.Equal(HttpStatusCode.BadRequest, await Save("https", "https://a.example"));
+        Assert.Equal(HttpStatusCode.BadRequest, await Save("shop", "javascript:alert(1)"));
+        Assert.Equal(HttpStatusCode.BadRequest, await Save("shop", "a.example"));
+        Assert.Equal(HttpStatusCode.NoContent, await Save("contact", "mailto:hello@a.example"));
+        Assert.Equal(HttpStatusCode.NoContent, await Save("shop", "https://a.example"));
+        settings = (await client.GetFromJsonAsync<System.Text.Json.Nodes.JsonObject>("/_cms/api/settings"))!;
+        Assert.Equal("{\"shop\":\"https://a.example\"}", settings["links"]!.ToJsonString());
+    }
+
+    [Fact]
+    public async Task Video_in_the_theme_is_sent_in_parts()
+    {
+        Directory.CreateDirectory(Path.Combine(_root, "site", "theme", "assets"));
+        await File.WriteAllBytesAsync(Path.Combine(_root, "site", "theme", "assets", "clip.mp4"), [0, 1, 2, 3, 4, 5]);
+        await File.WriteAllTextAsync(Path.Combine(_root, "site", "site.yml"), "name: Clips\n");
+        var client = await ClientAsync();
+        var request = new HttpRequestMessage(HttpMethod.Get, "/assets/clip.mp4?v=1");
+        request.Headers.Range = new(2, 3);
+        var part = await client.SendAsync(request);
+        Assert.Equal(HttpStatusCode.PartialContent, part.StatusCode);
+        Assert.Equal("video/mp4", part.Content.Headers.ContentType!.MediaType);
+        Assert.Equal(new byte[] { 2, 3 }, await part.Content.ReadAsByteArrayAsync());
+        Assert.Contains("immutable", part.Headers.CacheControl!.ToString());
+        Assert.Equal(6, (await client.GetByteArrayAsync("/assets/clip.mp4")).Length);
+    }
+
+    [Fact]
     public async Task Later_pages_of_a_list_open_the_list_in_the_editor()
     {
         var client = await ClientAsync();

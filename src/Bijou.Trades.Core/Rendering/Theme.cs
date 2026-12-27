@@ -13,6 +13,9 @@ public sealed class Theme
     private static readonly FluidParser Parser = CreateParser();
     private static readonly Dictionary<string, IFluidTemplate> Defaults = LoadDefaults();
 
+    /// <summary>Where a render keeps the function behind the link filter, which depends on the settings and the format.</summary>
+    public const string LinkKey = "link";
+
     private readonly Dictionary<string, IFluidTemplate> _templates = [];
 
     /// <summary>Asset path to version.</summary>
@@ -41,6 +44,8 @@ public sealed class Theme
                     var name = input.ToStringValue(context);
                     return StringValue.Create($"/assets/{name}?v={theme!.AssetVersions.GetValueOrDefault(name, "0")}");
                 })
+                .AddFilter("link", (input, _, context) =>
+                    ((Func<string, FluidValue>)context.AmbientValues[LinkKey])(input.ToStringValue(context)))
                 .Build()
         };
 

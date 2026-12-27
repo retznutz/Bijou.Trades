@@ -13,8 +13,7 @@ public static class ImageHtml
         var html = new StringBuilder("<img src=\"").Append(E(item.VersionedUrl)).Append('"');
         if (item.Resizable)
         {
-            var set = string.Join(", ", item.VariantWidths.Select(w => $"{item.VariantUrl(w)} {w}w"));
-            html.Append(" srcset=\"").Append(E(set)).Append("\" sizes=\"(min-width: 60rem) 60rem, 100vw\"");
+            html.Append(" srcset=\"").Append(E(SrcSet(item))).Append("\" sizes=\"(min-width: 60rem) 60rem, 100vw\"");
         }
 
         if (item.Width > 0)
@@ -25,6 +24,9 @@ public static class ImageHtml
         html.Append(" alt=\"").Append(E(AltFor(item, alt))).Append('"');
         return html.Append(eager ? " fetchpriority=\"high\">" : " loading=\"lazy\" decoding=\"async\">").ToString();
     }
+
+    /// <summary>The WebP copies, for templates that write their own img tag.</summary>
+    public static string SrcSet(MediaItem item) => string.Join(", ", item.VariantWidths.Select(w => $"{item.VariantUrl(w)} {w}w"));
 
     /// <summary>An image with its caption and long description.</summary>
     public static string Figure(MediaItem item, string? alt = null, string? caption = null, bool eager = false, string attributes = "")

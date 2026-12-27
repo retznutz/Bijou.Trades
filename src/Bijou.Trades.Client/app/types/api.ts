@@ -89,6 +89,7 @@ export interface SiteSettings {
   menu: { label: string; url: string }[]
   ai: { serveMarkdownToBots: boolean; bots: string[]; blocked: string[] }
   redirects: Record<string, string>
+  links: Record<string, string>
 }
 
 export interface SiteChanged {

@@ -12,6 +12,7 @@ const fence = '```'
 const kept = {
   headings: '# One\n\n## Two\n\nWith **bold**, *em*, ~~gone~~ and `code`.\n',
   links: 'See [about](/about "About us") and <https://example.com>.\n',
+  'named address': 'See [cart](shop:/cart).\n',
   image: '![A red boat](/media/boat.jpg "On the lake")\n',
   nested: '- a\n  - b\n    - c\n- d\n\n1. one\n2. two\n   - mixed\n',
   start: '3. three\n4. four\n',

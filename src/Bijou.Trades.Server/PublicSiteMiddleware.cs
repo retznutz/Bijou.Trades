@@ -128,6 +128,13 @@ public sealed class PublicSiteMiddleware(RequestDelegate next, OutputStore outpu
         var (bytes, encoding, etag) = file.Choose(context.Request.Headers.AcceptEncoding);
         var response = context.Response;
         response.Headers.CacheControl = cacheControl;
+        if (file.ContentType.StartsWith("video/"))
+        {
+            // Safari only plays video from servers that send it in parts.
+            await Results.Bytes(bytes, file.ContentType, enableRangeProcessing: true, entityTag: new(etag)).ExecuteAsync(context);
+            return;
+        }
+
         response.Headers.ETag = etag;
         if (response.StatusCode == StatusCodes.Status200OK && context.Request.Headers.IfNoneMatch
                 .SelectMany(v => (v ?? "").Split(',', StringSplitOptions.TrimEntries))

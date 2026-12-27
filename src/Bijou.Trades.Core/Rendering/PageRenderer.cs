@@ -113,6 +113,7 @@ public sealed partial class PageRenderer
             model["front_matter"] = new Raw(FrontMatter(page, number));
         }
 
+        context.AmbientValues[Theme.LinkKey] = (Func<string, FluidValue>)(url => LinkValue(url, markdown));
         Set(context, "page", model);
         Set(context, "site", new Dictionary<string, object?>
         {
@@ -123,9 +124,10 @@ public sealed partial class PageRenderer
             ["menu"] = _state.Config.Menu.Select(m => (object?)new Dictionary<string, object?>
             {
                 ["label"] = m.Label,
-                ["url"] = MarkdownRenderer.SafeUrl(m.Url),
+                ["url"] = _markdown.Link(m.Url),
                 ["current"] = m.Url == page.Url || (m.Url != "/" && page.Url.StartsWith(m.Url + "/"))
-            }).ToList()
+            }).ToList(),
+            ["links"] = _state.Config.Links.ToDictionary(l => l.Key, l => (object?)MarkdownRenderer.SafeUrl(l.Value))
         });
         context.SetValue("collections", (markdown ? _markdownCollections : _htmlCollections).Value);
 
@@ -150,6 +152,15 @@ public sealed partial class PageRenderer
         }
 
         return context;
+    }
+
+    // Markdown links leave the site, so they are absolute, and brackets or spaces would end them early.
+    private FluidValue LinkValue(string url, bool markdown)
+    {
+        var target = _markdown.Link(url)!;
+        return markdown
+            ? StringValue.Create(string.Concat(_markdown.Absolute(target).Select(c => c is '(' or ')' or '<' or '>' or <= ' ' ? Uri.HexEscape(c) : $"{c}")), false)
+            : StringValue.Create(target);
     }
 
     private void Set(TemplateContext context, string name, object value) =>
@@ -254,6 +265,7 @@ public sealed partial class PageRenderer
                 ["description"] = details.Description,
                 ["width"] = item.Width,
                 ["height"] = item.Height,
+                ["srcset"] = markdown ? null : ImageHtml.SrcSet(item),
                 ["img"] = markdown ? null : new Raw(ImageHtml.Img(item)),
                 ["figure"] = markdown ? null : new Raw(ImageHtml.Figure(item, eager: true)),
                 ["markdown"] = markdown ? new Raw(string.Join("\n\n", lines.Where(l => l.Length > 0))) : null

@@ -46,7 +46,9 @@ public sealed class OutputStore(CmsPaths paths)
         [".webp"] = "image/webp",
         [".ico"] = "image/x-icon",
         [".woff2"] = "font/woff2",
-        [".woff"] = "font/woff"
+        [".woff"] = "font/woff",
+        [".mp4"] = "video/mp4",
+        [".webm"] = "video/webm"
     };
 
     private volatile ImmutableDictionary<string, OutputFile> _files = ImmutableDictionary<string, OutputFile>.Empty;

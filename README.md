@@ -45,10 +45,16 @@ A type called `article` uses `theme/types/article.html.liquid` and `theme/types/
 | `page.front_matter` | Metadata block, for Markdown templates |
 | `collections.article` | Published pages of a type, newest first |
 | `paginator` | Items of a page that has a `collection` field |
+| `page.image.srcset` | The resized copies, for a template that writes its own `<img>` |
+| `{{ page.button_url \| link }}` | A link address, with named addresses filled in |
 | `{{ "site.css" \| asset_url }}` | A theme file's address, safe to cache for a year |
 | `{% edit "title" %}` inside a tag | Makes the element clickable in the editor. Prints nothing on the public site |
 
 Values are escaped for the format being produced. A field with `ai: false` is left out of the Markdown version.
+
+### Named addresses
+
+Settings has a list of short names for other sites and email addresses, stored as `links` in `site.yml`. With `shop: https://shop.example.com`, a link to `shop:/cart` goes to `https://shop.example.com/cart`. It works in page text and menus, and in any field a template passes through the `link` filter. `site.links.shop` is the address on its own.
 
 ## What each client receives
 
