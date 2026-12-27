@@ -31,13 +31,13 @@ public sealed class MarkdownRenderer(SiteState state)
         {
             if (!link.IsImage)
             {
-                link.Url = SafeUrl(link.Url);
+                link.Url = Link(link.Url);
             }
         }
 
         foreach (var link in document.Descendants<AutolinkInline>())
         {
-            link.Url = link.IsEmail ? link.Url : SafeUrl(link.Url)!;
+            link.Url = link.IsEmail ? link.Url : Link(link.Url)!;
         }
 
         if (lineMarkers)
@@ -70,7 +70,7 @@ public sealed class MarkdownRenderer(SiteState state)
         {
             if (!span.IsEmpty && url is not null)
             {
-                var absolute = Absolute(SafeUrl(url)!);
+                var absolute = Absolute(Link(url)!);
                 if (absolute != url)
                 {
                     edits.Add((span.Start, span.Length, absolute));
@@ -88,9 +88,10 @@ public sealed class MarkdownRenderer(SiteState state)
             ReplaceUrl(link.UrlSpan, link.Url);
         }
 
-        foreach (var link in document.Descendants<AutolinkInline>().Where(l => !l.IsEmail && SafeUrl(l.Url) != l.Url))
+        foreach (var link in document.Descendants<AutolinkInline>().Where(l => !l.IsEmail && Link(l.Url) != l.Url))
         {
-            edits.Add((link.Span.Start, link.Span.Length, MarkdownText.Escape(link.Url)));
+            var target = Link(link.Url)!;
+            edits.Add((link.Span.Start, link.Span.Length, target == "#" ? MarkdownText.Escape(link.Url) : $"<{target}>"));
         }
 
         foreach (var image in document.Descendants<LinkInline>().Where(l => l.IsImage))
@@ -131,6 +132,9 @@ public sealed class MarkdownRenderer(SiteState state)
 
     /// <summary>Makes a site path absolute and leaves other addresses alone.</summary>
     public string Absolute(string url) => url.StartsWith('/') && !url.StartsWith("//") ? state.Config.BaseUrl + url : url;
+
+    /// <summary>Fills in a named address from Settings and makes the result safe to link to.</summary>
+    public string? Link(string? url) => url is null ? null : SafeUrl(state.Config.Expand(url));
 
     /// <summary>Replaces script and data addresses with a dead link.</summary>
     public static string? SafeUrl(string? url)

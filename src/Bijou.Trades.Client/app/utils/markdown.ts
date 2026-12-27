@@ -8,7 +8,15 @@ import { marked } from 'marked'
 
 /** What the visual editor understands. Underline is off because Markdown has no such thing. */
 export const extensions = [
-  StarterKit.configure({ underline: false, link: { openOnClick: false } }),
+  StarterKit.configure({
+    underline: false,
+    link: {
+      openOnClick: false,
+      // Also lets through names set in Settings, such as shop:/cart. The server drops the ones it doesn't know.
+      isAllowedUri: (url, { defaultValidate }) =>
+        defaultValidate(url) || /^(?!(javascript|data|vbscript):)[a-z][a-z0-9-]*:/.test(url ?? '')
+    }
+  }),
   TableKit,
   Image.configure({ inline: false }),
   TaskList,

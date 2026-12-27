@@ -182,6 +182,36 @@ public partial class PublishingTests
     }
 
     [Fact]
+    public async Task Named_addresses_are_filled_in_everywhere()
+    {
+        using var site = new TestSite();
+        const string settings = "name: Test\nbaseUrl: https://example.com\nmenu:\n  - label: Shop\n    url: shop:/\nlinks:\n  shop: ";
+        site.Write("site.yml", settings + "https://one.example\n");
+        site.Write("types/promo.yml", "label: Promo\nfields:\n  - name: target\n");
+        site.Write("theme/layouts/base.html.liquid", "{% for m in site.menu %}<nav>{{ m.url }}</nav>{% endfor %}<main>{{ content }}</main>");
+        site.Write("theme/types/promo.html.liquid", "<a href=\"{{ page.target | link }}\">Go</a>{{ page.content }}");
+        site.Write("theme/types/promo.md.liquid", "[Go]({{ page.target | link }})\n\n{{ page.content }}");
+        site.Write("content/a.md", "---\ntitle: A\ntype: promo\ntarget: shop:/cart_(new)?x=1&y=2\n---\n[b](shop:help) <shop:/x> [c](shop:) [d](/a) [e](other:/x)\n");
+        await site.StartAsync();
+        var html = site.Published("a.html")!;
+        Assert.Contains("<nav>https://one.example/</nav>", html);
+        Assert.Contains("href=\"https://one.example/cart_(new)?x=1&amp;y=2\"", html);
+        Assert.Contains("href=\"https://one.example/help\"", html);
+        Assert.Contains("href=\"https://one.example/x\"", html);
+        Assert.Contains("href=\"https://one.example\"", html);
+        Assert.Contains("href=\"#\"", html);
+        var markdown = site.Published("a.md")!;
+        Assert.Contains("[Go](https://one.example/cart_%28new%29?x=1&y=2)", markdown);
+        Assert.Contains("[b](https://one.example/help) <https://one.example/x> [c](https://one.example) [d](https://example.com/a) [e](#)", markdown);
+
+        site.Write("site.yml", settings + "https://two.example/\n");
+        await site.Publisher.OnDiskChangeAsync();
+        await site.Publisher.WhenIdleAsync();
+        Assert.DoesNotContain("one.example", site.Published("a.html") + site.Published("a.md"));
+        Assert.Contains("https://two.example/help", site.Published("a.md"));
+    }
+
+    [Fact]
     public async Task Starter_pages_say_the_same_in_both_formats()
     {
         using var site = new TestSite();

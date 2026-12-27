@@ -25,6 +25,9 @@ public static partial class ContentApi
     [GeneratedRegex("^[a-z][a-zA-Z0-9_]{0,40}$")]
     private static partial Regex FieldName();
 
+    [GeneratedRegex("^(?!(https?|mailto|tel|javascript|data)$)[a-z][a-z0-9-]{0,30}$")]
+    private static partial Regex LinkName();
+
     private static readonly string[] BuiltInFields =
         ["title", "description", "url", "date", "updated", "author", "tags", "image", "type", "draft", "content", "field_list", "front_matter"];
 
@@ -97,7 +100,8 @@ public static partial class ContentApi
                     ["bots"] = config.Ai.Bots.Cast<object?>().ToList(),
                     ["blocked"] = config.Ai.Blocked.Cast<object?>().ToList()
                 },
-                ["redirects"] = config.Redirects.ToDictionary(r => r.Key, r => (object?)r.Value)
+                ["redirects"] = config.Redirects.ToDictionary(r => r.Key, r => (object?)r.Value),
+                ["links"] = config.Links.ToDictionary(l => l.Key, l => (object?)l.Value)
             }));
             return Results.NoContent();
         });
@@ -240,6 +244,12 @@ public static partial class ContentApi
         if (config.Redirects.Any(r => !r.Key.StartsWith('/') || r.Key == r.Value || r.Value.Length == 0))
         {
             throw new CmsException(CmsError.Invalid, "Each redirect needs an old path starting with / and a different new address.", "redirects");
+        }
+
+        if (config.Links.Any(l => !LinkName().IsMatch(l.Key)
+            || !Uri.TryCreate(l.Value, UriKind.Absolute, out var target) || target.Scheme is not ("http" or "https" or "mailto")))
+        {
+            throw new CmsException(CmsError.Invalid, "Each address needs a short name in lowercase letters, such as shop, and a full address, such as https://shop.example.com or mailto:hello@example.com.", "links");
         }
     }
 

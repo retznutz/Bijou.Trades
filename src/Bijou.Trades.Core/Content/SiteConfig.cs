@@ -23,6 +23,22 @@ public sealed class SiteConfig
 
     /// <summary>Old URL to new URL.</summary>
     public Dictionary<string, string> Redirects { get; set; } = [];
+
+    /// <summary>Short names for addresses outside the site, so they are written once and changed in one place.</summary>
+    public Dictionary<string, string> Links { get; set; } = [];
+
+    /// <summary>Turns "shop:/cart" into the address named shop plus /cart. Anything else is returned as written.</summary>
+    public string Expand(string url)
+    {
+        var colon = url.IndexOf(':');
+        if (colon < 1 || Links.GetValueOrDefault(url[..colon]) is not { Length: > 0 } address)
+        {
+            return url;
+        }
+
+        var rest = url[(colon + 1)..];
+        return rest.Length == 0 ? address : address.TrimEnd('/') + (rest[0] is '/' or '?' or '#' ? "" : "/") + rest;
+    }
 }
 
 /// <summary>A navigation link.</summary>
