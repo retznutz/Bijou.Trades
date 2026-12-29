@@ -49,3 +49,4 @@ site-root/
 
 # Built editor
 /src/Bijou.Trades.Server/wwwroot/_cms/
+/publish
